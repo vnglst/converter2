@@ -2,14 +2,14 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React, { PropTypes } from 'react'
-import Fonts from '../Fonts'
-import config from '../../config'
+import Fonts from '../Fonts/Fonts.js';
+import config from '../../config.js';
 
 const bootswatchCDN =
-	'https://cdnjs.cloudflare.com/ajax/libs/bootswatch/3.3.6/flatly/bootstrap.min.css'
+	'https://cdnjs.cloudflare.com/ajax/libs/bootswatch/3.3.6/flatly/bootstrap.min.css';
 
 function Html({ title, description, body, debug }) {
+	const version = Date.now();
 	return (
 		<html className="no-js" lang="">
 			<head>
@@ -19,7 +19,8 @@ function Html({ title, description, body, debug }) {
 				<meta name="description" content={description || config.description} />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<link rel="stylesheet" href={bootswatchCDN} />
-				<script src={'/app.js?' + new Date().getTime()} />
+				<link rel="stylesheet" href={'/app.css?' + version} />
+				<script src={'/app.js?' + version} />
 				{!debug && (
 					<script
 						defer
@@ -34,13 +35,6 @@ function Html({ title, description, body, debug }) {
 			</body>
 		</html>
 	)
-}
-
-Html.propTypes = {
-	title: PropTypes.string,
-	description: PropTypes.string,
-	body: PropTypes.string.isRequired,
-	debug: PropTypes.bool.isRequired,
 }
 
 export default Html

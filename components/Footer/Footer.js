@@ -2,9 +2,7 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React from 'react'
-import './Footer.scss'
-import Link from '../Link'
+import './Footer.scss';
 
 function Footer() {
 	return (

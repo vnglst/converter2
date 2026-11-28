@@ -2,8 +2,6 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React from 'react';
-
 const fontScript = { __html:
   `WebFont.load({ google: { families: [` +
   `'Droid+Serif:400,700,400italic'` +

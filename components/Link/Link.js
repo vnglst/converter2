@@ -1,10 +1,10 @@
 //
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
-// 
+//
 
-import React, { Component, PropTypes } from 'react';
+import { Component } from 'react';
 import './Link.scss';
-import Location from '../../core/Location';
+import Location from '../../core/Location.js';
 
 function isLeftClickEvent(event) {
   return event.button === 0;
@@ -16,18 +16,11 @@ function isModifiedEvent(event) {
 
 class Link extends Component {
 
-  static propTypes = {
-    to: PropTypes.string.isRequired,
-    children: PropTypes.element.isRequired,
-    state: PropTypes.object,
-    onClick: PropTypes.func,
-  };
-
-  static handleClick = event => {
+  handleClick = event => {
     let allowTransition = true;
     let clickResult;
 
-    if (this.props && this.props.onClick) {
+    if (this.props.onClick) {
       clickResult = this.props.onClick(event);
     }
 
@@ -44,14 +37,14 @@ class Link extends Component {
     if (allowTransition) {
       const link = event.currentTarget;
       Location.pushState(
-        this.props && this.props.state || null,
-        this.props && this.props.to || (link.pathname + link.search));
+        this.props.state || null,
+        this.props.to || (link.pathname + link.search));
     }
   };
 
   render() {
-    const { to, children, ...props } = this.props;
-    return <a {...props} onClick={Link.handleClick.bind(this)}>{children}</a>;
+    const { to, children, state, onClick, ...props } = this.props;
+    return <a {...props} href={to} onClick={this.handleClick}>{children}</a>;
   }
 
 }

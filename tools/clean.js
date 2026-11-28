@@ -2,11 +2,11 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import del from 'del';
-import task from './lib/task';
-import fs from './lib/fs';
+import { mkdir, rm } from 'node:fs/promises';
+import task from './lib/task.js';
+import { buildDir } from './lib/paths.js';
 
 export default task(async function clean() {
-  await del(['build/*', '!build/.git'], { dot: true });
-  await fs.mkdir('build');
+  await rm(buildDir, { recursive: true, force: true });
+  await mkdir(buildDir);
 });

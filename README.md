@@ -4,13 +4,14 @@ See it in action here: [https://converter.koenvangilst.nl](https://converter.koe
 
 ### Getting Started
 
-Just clone the repo, install Node.js modules and run `yarn start`:
+Just clone the repo, install Node.js modules and run `npm start`
+(Node.js 22.12 or newer):
 
 ```
 $ git clone https://github.com/vnglst/converter2.git converter2
 $ cd converter2
-$ yarn
-$ yarn start
+$ npm install
+$ npm start
 ```
 
 ### How to Deploy

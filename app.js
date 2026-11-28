@@ -2,28 +2,39 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import 'babel/polyfill'
-import React from 'react'
-import ReactDOM from 'react-dom'
-import { canUseDOM } from 'fbjs/lib/ExecutionEnvironment'
-import Location from './core/Location'
-import Layout from './components/Layout'
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import Location from './core/Location.js';
+import Layout from './components/Layout/Layout.js';
 
-const routes = {} // Auto-generated on build. See tools/lib/routes-loader.js
+import Index from './pages/index.js';
+import About from './pages/about.js';
+import Disclaimer from './pages/disclaimer.js';
+import NotFound from './pages/404.js';
+import InternalError from './pages/500.js';
+
+const routes = {
+  '/': () => Index,
+  '/about': () => About,
+  '/disclaimer': () => Disclaimer,
+  '/404': () => NotFound,
+  '/500': () => InternalError,
+};
 
 const route = async (path, callback) => {
-	const handler = routes[path] || routes['/404']
-	const component = await handler()
-	await callback(<Layout>{React.createElement(component)}</Layout>)
+	const handler = routes[path] || routes['/404'];
+	const component = await handler();
+	await callback(React.createElement(Layout, null, React.createElement(component)));
 }
 
+const canUseDOM = typeof window !== 'undefined' && typeof document !== 'undefined';
+
 function run() {
-	const container = document.getElementById('app')
+	const container = document.getElementById('app');
+	const root = createRoot(container);
 	Location.listen(location => {
-		route(location.pathname, async component =>
-			ReactDOM.render(component, container, () => {}),
-		)
-	})
+		route(location.pathname, component => root.render(component));
+	});
 }
 
 if (canUseDOM) {
@@ -38,4 +49,5 @@ if (canUseDOM) {
 	}
 }
 
-export default { route, routes }
+export { route, routes };
+export default { route, routes };

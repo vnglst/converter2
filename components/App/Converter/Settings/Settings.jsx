@@ -2,7 +2,6 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React from 'react';
 import SettingsInput from './SettingsInput.jsx';
 
 const Settings = ({
@@ -35,17 +34,6 @@ const Settings = ({
 						</p>
 				</div>
 		)
-}
-
-Settings.propTypes = {
-		_changeCharsPerLine: React.PropTypes.func.isRequired,
-		charsPerLine: React.PropTypes.string.isRequired,
-		_changeCharsPerPage: React.PropTypes.func.isRequired,
-		charsPerPage: React.PropTypes.string.isRequired,
-		_changeWordsPerDay: React.PropTypes.func.isRequired,
-		wordsPerDay: React.PropTypes.string.isRequired,
-		_changeHoursPerDay: React.PropTypes.func.isRequired,
-		hoursPerDay: React.PropTypes.string.isRequired
 }
 
 export default Settings;

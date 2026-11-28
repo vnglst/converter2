@@ -1,18 +1,7 @@
-import webpack from 'webpack';
-import task from './lib/task';
-import webpackConfig from './webpack.config';
+import { build } from 'esbuild';
+import task from './lib/task.js';
+import { clientConfig } from './esbuild.config.js';
 
-export default task(function bundle() {
-  return new Promise((resolve, reject) => {
-    const bundler = webpack(webpackConfig);
-    const run = (err, stats) => {
-      if (err) {
-        reject(err);
-      } else {
-        console.log(stats.toString(webpackConfig[0].stats));
-        resolve();
-      }
-    };
-    bundler.run(run);
-  });
+export default task(async function bundle() {
+  await build(clientConfig());
 });

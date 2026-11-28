@@ -2,13 +2,9 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React, { Component, PropTypes } from 'react';
+import { Component } from 'react';
 
 export default class extends Component {
-
-  static propTypes = {
-    error: PropTypes.instanceOf(Error),
-  };
 
   render() {
     return (

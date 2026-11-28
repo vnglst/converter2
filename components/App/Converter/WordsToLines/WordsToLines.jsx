@@ -2,7 +2,7 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React from 'react';
+import { Component } from 'react';
 
 import LangModel from '../../utils/LangModel.js';
 import calcPrices from '../../utils/calcPrices.js';
@@ -13,7 +13,7 @@ import WordPriceSelect from './WordPriceSelect.jsx';
 import PriceOutput from '../PriceOutput.jsx';
 import DetailsAccordion from '../DetailsAccordion/DetailsAccordion.jsx';
 
-export default class WordsToLines extends React.Component {
+export default class WordsToLines extends Component {
 		constructor(props) {
 				super(props);
 				const defaultState = {

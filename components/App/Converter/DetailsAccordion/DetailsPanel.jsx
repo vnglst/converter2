@@ -2,14 +2,10 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React, {PropTypes} from 'react';
-import Table from 'react-bootstrap/lib/Table'
-import PriceOutput from '../PriceOutput.jsx';
-
 const DetailsPanel = ({sourceLang, LangModel}) => {
 		const stats = LangModel.getStats(sourceLang);
 		return (
-				<Table fill striped hover>
+				<table className="table table-striped table-hover">
 						<thead>
 								<tr>
 										<th>Based on</th>
@@ -19,15 +15,8 @@ const DetailsPanel = ({sourceLang, LangModel}) => {
 						<tbody>
 								{stats.map(renderRow)}
 						</tbody>
-				</Table>
+				</table>
 		)
-}
-
-DetailsPanel.propTypes = {
-  priceOutput: React.PropTypes.shape({
-    sourceLang: React.PropTypes.string.isRequired,
-    LangModel: React.PropTypes.object.isRequired
-  })
 }
 
 const renderRow = (data, i) => {

@@ -1,45 +1,59 @@
 import browserSync from 'browser-sync';
-import webpack from 'webpack';
-import hygienistMiddleware from 'hygienist-middleware';
-import webpackDevMiddleware from 'webpack-dev-middleware';
-import webpackHotMiddleware from 'webpack-hot-middleware';
+import { context } from 'esbuild';
+import task from './lib/task.js';
+import { isMain } from './lib/paths.js';
+import clean from './clean.js';
+import copy from './copy.js';
+import { clientConfig, serverConfig } from './esbuild.config.js';
+import { renderHtml } from './render.js';
 
-global.watch = true;
-const webpackConfig = require('./webpack.config')[0];
-const bundler = webpack(webpackConfig);
+const start = task(async function start() {
+  await clean();
+  await copy();
 
-export default async () => {
-  await require('./build')();
+  const bs = browserSync.create();
+  let ready = false;
+  let timer = null;
 
-  browserSync({
+  const rebuild = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        await renderHtml();
+        if (ready) bs.reload();
+      } catch (err) {
+        console.error(err);
+      }
+    }, 100);
+  };
+
+  const client = await context(clientConfig({ onEnd: rebuild }));
+  const server = await context(serverConfig({ onEnd: rebuild }));
+
+  await client.rebuild();
+  await server.rebuild();
+  await renderHtml();
+
+  bs.init({
     server: {
       baseDir: 'build',
-
-      middleware: [
-        hygienistMiddleware('build'),
-
-        webpackDevMiddleware(bundler, {
-          // IMPORTANT: dev middleware can't access config, so we should
-          // provide publicPath by ourselves
-          publicPath: webpackConfig.output.publicPath,
-
-          // pretty colored output
-          stats: webpackConfig.stats,
-
-          // for other settings see
-          // http://webpack.github.io/docs/webpack-dev-middleware.html
-        }),
-
-        // bundler should be the same as above
-        webpackHotMiddleware(bundler),
-      ],
+      serveStaticOptions: { extensions: ['html'] },
     },
-
-    // no need to watch '*.js' here, webpack will take care of it for us,
-    // including full page reloads if HMR won't work
-    files: [
-      'build/**/*.css',
-      'build/**/*.html',
-    ],
+    notify: false,
+    open: false,
+    logLevel: 'info',
   });
-};
+  ready = true;
+
+  await client.watch();
+  await server.watch();
+});
+
+export default start;
+
+if (isMain(import.meta.url)) {
+  start().catch(err => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

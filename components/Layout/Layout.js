@@ -2,11 +2,10 @@
 // Copyright (c) 2016 by Koen van Gilst (@vnglst) | MIT license
 //
 
-import React, { PropTypes } from 'react';
 import './Layout.scss';
-import Navigation from '../Navigation';
-import Content from '../Content';
-import Footer from '../Footer';
+import Navigation from '../Navigation/Navigation.js';
+import Content from '../Content/Content.js';
+import Footer from '../Footer/Footer.js';
 
 function Layout({ children }) {
   return (
@@ -19,9 +18,5 @@ function Layout({ children }) {
     </div>
   );
 }
-
-Layout.propTypes = {
-  children: PropTypes.element.isRequired,
-};
 
 export default Layout;

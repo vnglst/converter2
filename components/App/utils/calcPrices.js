@@ -5,8 +5,6 @@
 import LangModel from './LangModel.js';
 import * as utils from './utils.js';
 
-const languageData = LangModel.langData;
-
 // Retrieves the array of characters per word for certain language
 const getCharsPerWordArr = function (langName) {
 	const stats = LangModel.getStats(langName);
@@ -17,7 +15,6 @@ const getCharsPerWordArr = function (langName) {
 // Calculates average wordPrice
 const calcWordPrice = function (langName, charPrice) {
 	const charsPerWordArr = getCharsPerWordArr(langName);
-	const charsPerLine = utils.average(charsPerWordArr);
 	const wordPriceArr = charsPerWordArr.map(charsPerWord => charsPerWord * charPrice);
 	const wordPrice = utils.average(wordPriceArr);
 	return wordPrice;
